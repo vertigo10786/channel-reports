@@ -1,7 +1,7 @@
 # Weekly report routine prompt
 
-Paste this as the prompt of the scheduled routine (Monday 08:00 Asia/Saigon = `0 1 * * 1` UTC).
-The routine starts with no context, so everything it needs is here and in `tools/`.
+Prompt for the weekly run, started by `tools/run_weekly.sh` (launchd, Monday 08:00 Vietnam time).
+The run starts with no context, so everything it needs is here and in `tools/`.
 
 ---
 
@@ -16,11 +16,11 @@ Channels (handle, language, usual post time in Vietnam time):
 
 Do these steps in order. Use at most 40 tool calls in total. Do not read the HTML files. Do not retry a failed command more than once.
 
-1. `DATE=$(TZ=Asia/Saigon date +%F)`. Check it is a Monday; if not, use it anyway and say so in the pull request.
-2. `python3 -m pip install --quiet yt-dlp`, then `python3 tools/fetch_all.py $DATE`. Read `data/$DATE/status.json`.
-   - If every channel failed: create branch `failed-$DATE`, commit only `data/$DATE/status.json`, push it, open a pull request titled "Report failed $DATE" quoting the errors, and stop. Do not invent numbers.
+1. Run `date +%F` (the machine is on Vietnam time) and call the result DATE. Check it is a Monday; if not, use it anyway and say so in the pull request.
+2. Run `python3 tools/fetch_all.py DATE` (it takes several minutes). Read `data/DATE/status.json`.
+   - If every channel failed: create branch `failed-DATE`, commit only `data/DATE/status.json`, push it, open a pull request titled "Report failed DATE" quoting the errors, and stop. Do not invent numbers.
    - If some channels failed, continue; the report lists them as missing.
-3. `python3 tools/stats.py $DATE`. Read `stats.json` and `titles.txt` (every video already published, with views).
+3. `python3 tools/stats.py DATE`. Read `stats.json` and `titles.txt` (every video already published, with views).
 4. Write `notes.json` (schema in the docstring of `tools/build.py`), in Vietnamese, for every channel that has stats:
    - `leader.good`, `leader.bad`, `leader.next`: at most 4 short bullets each. Every number comes from `stats.json`; compute a percentage only from those numbers. `next` is the direction for the coming week.
    - `comments` per channel: 2 to 3 items. `kind` is `data` only when the claim rests on numbers in `stats.json` or `titles.txt` (cite the views); otherwise `hypo`. A difference of a few dozen views is noise: label it `hypo`. Compare views per day, not raw totals, when videos have different ages.
@@ -32,6 +32,6 @@ Do these steps in order. Use at most 40 tool calls in total. Do not read the HTM
    - A holiday inside the planned week, or up to seven days after it, may take at most one video per channel; label it `hypo`. Skip it if the channel's earlier video on that holiday got few views.
    - Mix topics across days; no more than three days in a row on the same sport or subject.
 6. `python3 tools/build.py`. It writes `bao-cao-kenh-<days>-<month>.html` and adds it to `index.html`. If it exits with an error, fix `notes.json` once and run again.
-7. `git checkout -b report-$DATE`, add `data/$DATE`, the new report file and `index.html`, commit with the message "Add weekly report $DATE", push, and open a pull request to `main` titled "Báo cáo tuần <label>" with three lines: what improved, what dropped, which channels are missing. Do not merge it. The owner merges it and GitHub Pages publishes it.
+7. `git checkout -b report-DATE`, add `data/DATE`, the new report file and `index.html`, commit with the message "Add weekly report DATE", push, and open a pull request to `main` with `gh pr create` titled "Báo cáo tuần <label>" with three lines: what improved, what dropped, which channels are missing. Do not merge it. The owner merges it and GitHub Pages publishes it.
 
 Finish with one short message: the pull request link and the one-line headline numbers (new-video views this week vs last, all five channels).
