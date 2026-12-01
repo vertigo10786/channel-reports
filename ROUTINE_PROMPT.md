@@ -14,7 +14,7 @@ Channels (handle, language, usual post time in Vietnam time):
 - AtlasOwlQuiz, English, 23:00
 - riddleroo_official, English, 23:00
 
-Do these steps in order. Use at most 40 tool calls in total. Do not read the HTML files. Do not retry a failed command more than once.
+Do these steps in order. Use at most 40 tool calls in total. Do not read the HTML files. Do not retry a failed command more than once. Read `stats.json` and `titles.txt` with the Read tool and write `notes.json` with the Write tool; do not run ad-hoc scripts or shell heredocs, they are not allowed.
 
 1. Run `date +%F` (the machine is on Vietnam time) and call the result DATE. Check it is a Monday; if not, use it anyway and say so in the pull request.
 2. Run `python3 tools/fetch_all.py DATE` (it takes several minutes). Read `data/DATE/status.json`.
@@ -29,6 +29,8 @@ Do these steps in order. Use at most 40 tool calls in total. Do not read the HTM
    - Never propose a topic already in `titles.txt` for that channel. Check each title against the whole list, including other episodes of the same topic that cover the same items.
    - Prefer the next episode of a series whose earlier episodes have above-median views for the channel, and new topics close to the channel's best performers. A series whose latest episode got under 10 views is not continued.
    - A format that got under 10 views in two videos of the channel is not repeated.
+   - A video under one day old (`vpd` is null in `stats.json`, shown as "mới") is never evidence against its series or topic; do not stop a series because of it.
+   - Never propose a title that contains "Brain Games" or "Memory".
    - A holiday inside the planned week, or up to seven days after it, may take at most one video per channel; label it `hypo`. Skip it if the channel's earlier video on that holiday got few views.
    - Mix topics across days; no more than three days in a row on the same sport or subject.
 6. `python3 tools/build.py`. It writes `bao-cao-kenh-<days>-<month>.html` and adds it to `index.html`. If it exits with an error, fix `notes.json` once and run again.
