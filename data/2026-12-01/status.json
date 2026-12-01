@@ -1,0 +1,7 @@
+{
+ "QuizzlyTV-360": "ERROR: [youtube:tab] @QuizzlyTV-360/videos: Unable to download API page: <urlopen error T",
+ "QuizazoOficial": "ERROR: [youtube:tab] @QuizazoOficial/videos: Unable to download API page: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network se",
+ "QuizfuchsDE": "ERROR: [youtube:tab] @QuizfuchsDE/videos: Unable to download API page: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setti",
+ "AtlasOwlQuiz": "ERROR: [youtube:tab] @AtlasOwlQuiz/videos: Unable to download API page: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network sett",
+ "riddleroo_official": "ERROR: [youtube:tab] @riddleroo_official/videos: Unable to download API page: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or networ"
+}
