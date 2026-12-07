@@ -80,7 +80,7 @@ def network_table(channels, label, prev_label):
         row("Bình luận (video mới)", last("comments"), this("comments")),
         row("Người đăng ký các kênh công khai", sum(c["subs_old"] for c in public), sum(c["subs_new"] for c in public), 0, "Chỉ kênh hiện số người đăng ký."),
     ]
-    return (f'<div class="wrap"><table class="wow"><caption>Cả 5 kênh</caption><thead><tr><th>Chỉ số</th><th class="r">Tuần trước<br>{prev_label}</th>'
+    return (f'<div class="wrap"><table class="wow"><caption>Cả {len(channels)} kênh</caption><thead><tr><th>Chỉ số</th><th class="r">Tuần trước<br>{prev_label}</th>'
             f'<th class="r">Tuần này<br>{label}</th><th class="r">Chênh lệch</th><th class="r">% thay đổi</th><th>Đánh giá</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
 
 
@@ -138,7 +138,7 @@ def main():
     page = f'''<!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Báo cáo kênh {label}</title>
 <style>
-{css}</style></head><body><main><header><h1>Báo cáo 5 kênh quiz, {label}/{year}</h1><p>Số liệu công khai lấy sáng {measured.day}/{measured.month}/{measured.year} (giờ Việt Nam), so với lần lấy sáng {dt.date.fromisoformat(meta["previous"]).day}/{dt.date.fromisoformat(meta["previous"]).month}. Video đăng từ thứ Hai đến Chủ nhật của tuần. Video chưa đủ 1 ngày ghi &quot;mới&quot; thay vì lượt/ngày. Chỉ tính video dài đăng lên YouTube.</p></header>
+{css}</style></head><body><main><header><h1>Báo cáo {len(channels)} kênh quiz, {label}/{year}</h1><p>Số liệu công khai lấy sáng {measured.day}/{measured.month}/{measured.year} (giờ Việt Nam), so với lần lấy sáng {dt.date.fromisoformat(meta["previous"]).day}/{dt.date.fromisoformat(meta["previous"]).month}. Video đăng từ thứ Hai đến Chủ nhật của tuần. Video chưa đủ 1 ngày ghi &quot;mới&quot; thay vì lượt/ngày. Chỉ tính video dài đăng lên YouTube.</p></header>
 <section class="card band-info" id="leader"><h2>Weekly Summary cho Leader</h2><p class="note">So sánh tuần {label} với tuần {prev_label}. Mọi con số lấy từ số liệu công khai của YouTube; chỗ không có số liệu ghi N/A.</p>{f"<ul>{missing}</ul>" if missing else ""}<div class="leader">{leader}</div></section>
 <section class="card band-info" id="wow"><h2>So sánh tuần trước và tuần này</h2><p class="note">% thay đổi = (tuần này − tuần trước) ÷ tuần trước. Xanh là tốt lên, đỏ là xấu đi, cam là thay đổi dưới 10%.</p>{network_table(channels, label, prev_label)}</section>
 {sections}

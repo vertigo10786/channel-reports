@@ -20,6 +20,7 @@ NAMES = {
     "QuizfuchsDE": ("Quizfuchs", "Tiếng Đức"),
     "AtlasOwlQuiz": ("Atlas Owl", "Tiếng Anh"),
     "riddleroo_official": ("Riddleroo", "Tiếng Anh"),
+    "KhamPhaQuiz": ("Khám Phá Quiz", "Tiếng Việt"),
 }
 
 

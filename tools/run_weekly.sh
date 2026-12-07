@@ -10,7 +10,11 @@ LOG="$HOME/Library/Logs/channel-reports"
 mkdir -p "$LOG"
 STAMP=$(date +%F)
 
-git checkout -q main && git pull --ff-only -q || { echo "git checkout/pull failed" >> "$LOG/$STAMP.err"; exit 1; }
+# Fast-forward to origin/main rather than `git pull`: pull merges whatever FETCH_HEAD holds, and a
+# second fetch running at the same moment (07/12) left two heads there ("Cannot fast-forward to
+# multiple branches"). One retry covers a network blip at wake-up.
+update() { git checkout -q main && git fetch -q origin main && git merge -q --ff-only origin/main; }
+update || { sleep 60; update; } || { echo "git checkout/fetch/merge failed" >> "$LOG/$STAMP.err"; exit 1; }
 PROMPT=$(sed -n '/^---$/,$p' ROUTINE_PROMPT.md | tail -n +2)
 
 claude -p "$PROMPT" \

@@ -1,4 +1,4 @@
-"""Snapshot the public numbers of the five channels into data/<date>/<handle>.json.
+"""Snapshot the public numbers of the six channels into data/<date>/<handle>.json.
 
 Usage: python3 tools/fetch_all.py <YYYY-MM-DD>
 Writes data/<date>/status.json with "ok" or the error for each channel, so a
@@ -9,7 +9,7 @@ import pathlib
 import subprocess
 import sys
 
-HANDLES = ["QuizzlyTV-360", "QuizazoOficial", "QuizfuchsDE", "AtlasOwlQuiz", "riddleroo_official"]
+HANDLES = ["QuizzlyTV-360", "QuizazoOficial", "QuizfuchsDE", "AtlasOwlQuiz", "riddleroo_official", "KhamPhaQuiz"]
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 

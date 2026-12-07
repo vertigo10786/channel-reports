@@ -3,7 +3,7 @@
 <plist version="1.0"><dict>
   <key>Label</key><string>com.channel-reports.weekly</string>
   <key>ProgramArguments</key><array><string>/bin/bash</string><string>__HOME__/channel-reports/tools/run_weekly.sh</string></array>
-  <key>StartCalendarInterval</key><dict><key>Weekday</key><integer>1</integer><key>Hour</key><integer>8</integer><key>Minute</key><integer>0</integer></dict>
+  <key>StartCalendarInterval</key><dict><key>Weekday</key><integer>1</integer><key>Hour</key><integer>10</integer><key>Minute</key><integer>0</integer></dict>
   <key>StandardOutPath</key><string>__HOME__/Library/Logs/channel-reports/launchd.out</string>
   <key>StandardErrorPath</key><string>__HOME__/Library/Logs/channel-reports/launchd.err</string>
 </dict></plist>

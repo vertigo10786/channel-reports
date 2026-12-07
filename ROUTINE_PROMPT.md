@@ -1,11 +1,11 @@
 # Weekly report routine prompt
 
-Prompt for the weekly run, started by `tools/run_weekly.sh` (launchd, Monday 08:00 Vietnam time).
+Prompt for the weekly run, started by `tools/run_weekly.sh` (launchd, Monday 10:00 Vietnam time).
 The run starts with no context, so everything it needs is here and in `tools/`.
 
 ---
 
-You run the weekly report for five YouTube quiz channels. This repository is public: write nothing internal (no studio, no video review results, no prompts, no tickets, no credentials, no mention of any internal tool or server). Use only YouTube's public numbers.
+You run the weekly report for six YouTube quiz channels. This repository is public: write nothing internal (no studio, no video review results, no prompts, no tickets, no credentials, no mention of any internal tool or server). Use only YouTube's public numbers.
 
 Channels (handle, language, usual post time in Vietnam time):
 - QuizzlyTV-360, English, 23:00
@@ -13,6 +13,7 @@ Channels (handle, language, usual post time in Vietnam time):
 - QuizfuchsDE, German, 18:00
 - AtlasOwlQuiz, English, 23:00
 - riddleroo_official, English, 23:00
+- KhamPhaQuiz, Vietnamese, 20:00
 
 Do these steps in order. Use at most 40 tool calls in total. Do not read the HTML files. Do not retry a failed command more than once. Read `stats.json` and `titles.txt` with the Read tool and write `notes.json` with the Write tool; do not run ad-hoc scripts or shell heredocs, they are not allowed.
 
@@ -36,4 +37,4 @@ Do these steps in order. Use at most 40 tool calls in total. Do not read the HTM
 6. `python3 tools/build.py`. It writes `bao-cao-kenh-<days>-<month>.html` and adds it to `index.html`. If it exits with an error, fix `notes.json` once and run again.
 7. `git checkout -b report-DATE`, add `data/DATE`, the new report file and `index.html`, commit with the message "Add weekly report DATE", push, and open a pull request to `main` with `gh pr create` titled "Báo cáo tuần <label>" with three lines: what improved, what dropped, which channels are missing. Do not merge it. The owner merges it and GitHub Pages publishes it.
 
-Finish with one short message: the pull request link and the one-line headline numbers (new-video views this week vs last, all five channels).
+Finish with one short message: the pull request link and the one-line headline numbers (new-video views this week vs last, all channels).
