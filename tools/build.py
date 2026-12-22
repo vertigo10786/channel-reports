@@ -20,6 +20,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from stats import NAMES  # noqa: E402
+from fb_section import section as facebook_section  # noqa: E402
 
 esc = lambda s: html.escape(str(s), quote=True)
 CHIPS = {"data": ("c-data", "Có số liệu"), "hypo": ("c-hypo", "Giả thuyết")}
@@ -157,6 +158,7 @@ def main():
                       box("next", "➜ Định hướng tuần tới", notes["leader"]["next"])])
     sections = "".join(channel_section(h, s, notes["channels"][h], label) for h, s in channels.items())
     css = (ROOT / "tools" / "style.css").read_text()
+    facebook = facebook_section(ROOT / "data" / meta["measured"], NAMES, dt.date.fromisoformat(meta["start"]), label, prev_label, channels)
     measured = dt.date.fromisoformat(meta["measured"])
     page = f'''<!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Báo cáo kênh {label}</title>
@@ -165,6 +167,7 @@ def main():
 <section class="card band-info" id="leader"><h2>Weekly Summary cho Leader</h2><p class="note">So sánh tuần {label} với tuần {prev_label}. Mọi con số lấy từ số liệu công khai của YouTube; chỗ không có số liệu ghi N/A.</p>{f"<ul>{missing}</ul>" if missing else ""}<div class="leader">{leader}</div></section>
 <section class="card band-info" id="wow"><h2>So sánh tuần trước và tuần này</h2><p class="note">% thay đổi = (tuần này − tuần trước) ÷ tuần trước. Xanh là tốt lên, đỏ là xấu đi, cam là thay đổi dưới 10%.</p>{network_table(channels, label, prev_label)}</section>
 {sections}
+{facebook}
 <section class="card"><h2>Cách lấy số liệu và giới hạn</h2><ul><li>Số liệu công khai của YouTube, không cần đăng nhập kênh. Không thấy chia sẻ, CTR, thời gian xem, nguồn traffic.</li><li>Lượt/ngày = lượt xem ÷ số ngày từ lúc đăng đến lúc đo; chỉ tính video đủ 1 ngày.</li><li>Mẫu nhỏ: chênh vài chục lượt là nhiễu; nhận định ghi &quot;giả thuyết&quot; cần thêm tuần để xác nhận.</li></ul></section>
 </main></body></html>
 '''
