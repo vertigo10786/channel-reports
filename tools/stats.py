@@ -49,15 +49,14 @@ def aggregate(week):
     }
 
 
-def page_views(snapshot):
-    """The channel's total views shown on its page ("1,120 views"), or None when hidden."""
-    digits = str(snapshot.get("page_views") or "").split(" ")[0].replace(",", "")
-    return int(digits) if digits.isdigit() else None
+def all_views(snapshot):
+    """Views of every listed video on the channel at the snapshot, or None without a snapshot."""
+    return sum(v["views"] for v in snapshot["videos"]) if snapshot else None
 
 
-def channel_gain(new, old):
-    """Views the whole channel gained between two snapshots, old videos included."""
-    a, b = page_views(old) if old else None, page_views(new)
+def week_views(new, old):
+    """Views every video gained between two snapshots: the channel's views for that week."""
+    a, b = all_views(old), all_views(new)
     return None if a is None or b is None else b - a
 
 
@@ -71,8 +70,10 @@ def channel_stats(new, old, start, older=None):
         "subs_new": new["videos"][0].get("subscribers") if new["videos"] else None,
         "subs_old": old["videos"][0].get("subscribers") if old["videos"] else None,
         "total_views": new["page_views"],
-        "channel_gain": channel_gain(new, old),
-        "channel_gain_last": channel_gain(old, older),
+        "week_views": week_views(new, old),
+        "week_views_last": week_views(old, older),
+        "all_views": all_views(new),
+        "all_views_last": all_views(old),
         "videos": new["page_video_count"],
         "older_gain": sum(v["views"] for v in new["videos"] if v["id"] in old_ids) - sum(v["views"] for v in old["videos"]),
         "shorts": sum(1 for v in new["videos"] if v.get("short")),

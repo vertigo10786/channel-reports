@@ -71,12 +71,13 @@ def network_table(channels, label, prev_label):
                          if any(c[which]["rates"] for c in channels.values()) else None)
     best = lambda which: max([c[which]["best"] for c in channels.values() if c[which]["best"] is not None], default=None)
     public = [c for c in channels.values() if c["subs_new"] and c["subs_old"]]
-    gain = lambda key: (None if any(c.get(key) is None for c in channels.values())
+    total = lambda key: (None if any(c.get(key) is None for c in channels.values())
                         else sum(c[key] for c in channels.values()))
     rows = [
         row("Video đăng trong tuần", last("n"), this("n")),
-        row("Lượt xem video mới của tuần", last("views"), this("views"), 0, "Chỉ video đăng trong tuần."),
-        row("Tổng lượt xem cả kênh trong tuần", gain("channel_gain_last"), gain("channel_gain"), 0, "Mọi video, cũ và mới: tổng lượt xem trên trang kênh trừ lần đo trước."),
+        row("Tổng lượt xem trong tuần", total("week_views_last"), total("week_views"), 0,
+            "Lượt xem cả tuần của mọi video, cũ và mới: tổng lượt xem các video lần đo này trừ lần đo trước."),
+        row("Tổng lượt xem cả kênh", total("all_views_last"), total("all_views"), 0, "Tổng lượt xem tất cả video của 6 kênh lúc đo."),
         row("Trung vị lượt xem/ngày", med("last"), med("this"), 1, "Chỉ video đã đủ 1 ngày. Toàn mạng."),
         row("Video tốt nhất, lượt/ngày", best("last"), best("this"), 1),
         row("Lượt thích (video mới)", last("likes"), this("likes")),
@@ -96,8 +97,8 @@ def channel_section(handle, stats, notes, label):
         f'<td><div class="vc"><span class="bar" style="width:{max(3, int(150 * v["views"] / top))}px"></span><span class="num">{v["views"]}</span></div></td>'
         f'<td class="num r">{"mới" if v["vpd"] is None else num(v["vpd"], 1)}</td></tr>'
         for v in stats["w1"])
-    compare = "".join([row("Video đăng", b["n"], a["n"]), row("Lượt xem video mới", b["views"], a["views"]),
-                       row("Tổng lượt xem cả kênh", stats.get("channel_gain_last"), stats.get("channel_gain")),
+    compare = "".join([row("Video đăng", b["n"], a["n"]), row("Tổng lượt xem trong tuần", stats.get("week_views_last"), stats.get("week_views")),
+                       row("Tổng lượt xem cả kênh", stats.get("all_views_last"), stats.get("all_views")),
                        row("Trung vị lượt xem/ngày", b["med"], a["med"], 1)])
     subs = lambda s: "ẩn" if not s else str(s)
     comments = "".join(
