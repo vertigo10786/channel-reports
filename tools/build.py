@@ -97,6 +97,24 @@ def channel_section(handle, stats, notes, label):
         f'<td><div class="vc"><span class="bar" style="width:{max(3, int(150 * v["views"] / top))}px"></span><span class="num">{v["views"]}</span></div></td>'
         f'<td class="num r">{"mới" if v["vpd"] is None else num(v["vpd"], 1)}</td></tr>'
         for v in stats["w1"])
+    new_total = sum(v["views"] for v in stats["w1"])
+    videos += f'<tr><td><b>Tổng {len(stats["w1"])} video mới</b></td><td></td><td></td><td class="num"><b>{num(new_total)}</b></td><td></td></tr>'
+    older_total = stats["week_views"] - new_total if stats.get("week_views") is not None else None
+    shown = stats["older"][:5]
+    older = "".join(
+        f'<tr><td>{esc(v["title"])}</td><td class="num">{esc(v["date"])}</td><td class="num r">{num(v["before"])}</td>'
+        f'<td class="num r">{num(v["views"])}</td><td class="num r">+{num(v["views"] - v["before"])}</td></tr>' for v in shown)
+    if older_total is not None:
+        rest = older_total - sum(v["views"] - v["before"] for v in shown)
+        if len(stats["older"]) > len(shown) or rest:
+            older += (f'<tr><td>{len(stats["older"]) - len(shown)} video cũ khác</td><td></td><td></td><td></td>'
+                      f'<td class="num r">{"+" if rest >= 0 else ""}{num(rest)}</td></tr>')
+        older += f'<tr><td><b>Tổng video cũ</b></td><td></td><td></td><td></td><td class="num r"><b>+{num(older_total)}</b></td></tr>'
+        older_html = (f'<h3>Video cũ tăng view trong tuần</h3><div class="wrap"><table class="wow"><thead><tr><th>Tiêu đề</th><th>Đăng</th>'
+                      f'<th class="r">Lần đo trước</th><th class="r">Lần đo này</th><th class="r">Tăng</th></tr></thead><tbody>{older}</tbody></table></div>'
+                      f'<p class="note">Tổng lượt xem trong tuần = video mới {num(new_total)} + video cũ {num(older_total)} = {num(stats["week_views"])}.</p>')
+    else:
+        older_html = ""
     compare = "".join([row("Video đăng", b["n"], a["n"]), row("Tổng lượt xem trong tuần", stats.get("week_views_last"), stats.get("week_views")),
                        row("Tổng lượt xem cả kênh", stats.get("all_views_last"), stats.get("all_views")),
                        row("Trung vị lượt xem/ngày", b["med"], a["med"], 1)])
@@ -105,11 +123,11 @@ def channel_section(handle, stats, notes, label):
         f'<li><span class="chip {CHIPS[c["kind"]][0]}">{CHIPS[c["kind"]][1]}</span> {esc(c["text"])}</li>' for c in notes["comments"])
     plan = "".join(f'<tr><td>{esc(p["day"])}</td><td>{esc(p["title"])}</td><td>{esc(p["thumb"])}</td></tr>' for p in notes["plan"])
     return (f'<section class="card band-info"><h2>{name} <span class="chip c-new">{lang}</span></h2>'
-            f'<p class="note">{esc(stats["videos"])} · tổng {esc(stats["total_views"])} · người đăng ký: {subs(stats["subs_old"])} → {subs(stats["subs_new"])} · '
-            f'video cũ tăng thêm {num(stats["older_gain"])} lượt trong tuần · {stats["shorts"]} Short trên YouTube.</p>'
+            f'<p class="note">{esc(stats["videos"])} · tổng {num(stats["all_views"])} lượt xem · người đăng ký: {subs(stats["subs_old"])} → {subs(stats["subs_new"])} · '
+            f'{stats["shorts"]} Short trên YouTube.</p>'
             f'<h3>So với tuần trước</h3><div class="wrap"><table class="wow"><thead><tr><th>Chỉ số</th><th class="r">Tuần trước</th><th class="r">Tuần này</th>'
             f'<th class="r">Chênh</th><th class="r">%</th><th>Đánh giá</th></tr></thead><tbody>{compare}</tbody></table></div>'
-            f'<h3>Video đăng {label}</h3><div class="wrap"><table id="videos"><thead><tr><th>Tiêu đề</th><th>Đăng</th><th class="r">Ngày tuổi</th><th>Lượt xem</th><th class="r">Lượt/ngày</th></tr></thead><tbody>{videos}</tbody></table></div>'
+            f'<h3>Video đăng {label}</h3><div class="wrap"><table id="videos"><thead><tr><th>Tiêu đề</th><th>Đăng</th><th class="r">Ngày tuổi</th><th>Lượt xem</th><th class="r">Lượt/ngày</th></tr></thead><tbody>{videos}</tbody></table></div>{older_html}'
             f'<h3>Nhận xét</h3><ul>{comments}</ul>'
             f'<h3>Kế hoạch tuần tới</h3><div class="wrap"><table class="ideas"><thead><tr><th>Ngày đăng</th><th>Tiêu đề</th><th>Chữ trên thumbnail</th></tr></thead><tbody>{plan}</tbody></table></div></section>')
 

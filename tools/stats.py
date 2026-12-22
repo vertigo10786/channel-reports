@@ -64,6 +64,7 @@ def channel_stats(new, old, start, older=None):
     this_week = in_week(new, start, start + dt.timedelta(days=7))
     last_week = in_week(old, start - dt.timedelta(days=7), start)
     old_ids = {v["id"] for v in old["videos"]}
+    old_views = {v["id"]: v["views"] for v in old["videos"]}
     return {
         "this": aggregate(this_week),
         "last": aggregate(last_week),
@@ -77,6 +78,10 @@ def channel_stats(new, old, start, older=None):
         "videos": new["page_video_count"],
         "older_gain": sum(v["views"] for v in new["videos"] if v["id"] in old_ids) - sum(v["views"] for v in old["videos"]),
         "shorts": sum(1 for v in new["videos"] if v.get("short")),
+        "older": sorted(({"title": " ".join(v["title"].split()), "date": v["published"].strftime("%d/%m"),
+                          "before": old_views[v["id"]], "views": v["views"]}
+                         for v in in_week(new, dt.datetime.min.replace(tzinfo=TZ), start) if v["id"] in old_views),
+                        key=lambda v: v["before"] - v["views"]),
         "w1": [
             {
                 "title": " ".join(v["title"].split()),
