@@ -27,7 +27,7 @@
    "duration": 531,
    "short": false,
    "views": 0,
-   "likes": null,
+   "likes": 0,
    "comments": 0,
    "thumbnail": "https://i.ytimg.com/vi/4K4Ni5S0WpY/hqdefault.jpg",
    "subscribers": 16
@@ -75,7 +75,7 @@
    "duration": 482,
    "short": false,
    "views": 71,
-   "likes": null,
+   "likes": 0,
    "comments": 0,
    "thumbnail": "https://i.ytimg.com/vi/eYYCFMeK4qs/hqdefault.jpg",
    "subscribers": 16
@@ -87,7 +87,7 @@
    "duration": 481,
    "short": false,
    "views": 91,
-   "likes": null,
+   "likes": 0,
    "comments": 0,
    "thumbnail": "https://i.ytimg.com/vi/hGM9lterLxA/hqdefault.jpg",
    "subscribers": 16
@@ -123,7 +123,7 @@
    "duration": 481,
    "short": false,
    "views": 193,
-   "likes": null,
+   "likes": 0,
    "comments": 0,
    "thumbnail": "https://i.ytimg.com/vi/lyBAHqoSHnM/hqdefault.jpg",
    "subscribers": 16
@@ -135,7 +135,7 @@
    "duration": 355,
    "short": false,
    "views": 5,
-   "likes": null,
+   "likes": 0,
    "comments": 0,
    "thumbnail": "https://i.ytimg.com/vi/2_K-U-aJ2sk/hqdefault.jpg",
    "subscribers": 16
@@ -147,7 +147,7 @@
    "duration": 481,
    "short": false,
    "views": 207,
-   "likes": null,
+   "likes": 0,
    "comments": 0,
    "thumbnail": "https://i.ytimg.com/vi/GgcrCY894Mw/hqdefault.jpg",
    "subscribers": 16
@@ -183,7 +183,7 @@
    "duration": 481,
    "short": false,
    "views": 57,
-   "likes": null,
+   "likes": 0,
    "comments": 0,
    "thumbnail": "https://i.ytimg.com/vi/oof2HPMJS2k/hqdefault.jpg",
    "subscribers": 16
@@ -195,7 +195,7 @@
    "duration": 404,
    "short": false,
    "views": 59,
-   "likes": null,
+   "likes": 0,
    "comments": 0,
    "thumbnail": "https://i.ytimg.com/vi/MBm1Tv3Nh1Q/hqdefault.jpg",
    "subscribers": 16
@@ -219,7 +219,7 @@
    "duration": 610,
    "short": false,
    "views": 43,
-   "likes": null,
+   "likes": 0,
    "comments": 0,
    "thumbnail": "https://i.ytimg.com/vi/HlpmWFVVFUg/hqdefault.jpg",
    "subscribers": 16
@@ -231,7 +231,7 @@
    "duration": 598,
    "short": false,
    "views": 226,
-   "likes": null,
+   "likes": 0,
    "comments": 0,
    "thumbnail": "https://i.ytimg.com/vi/O5rAJWJAXxk/hqdefault.jpg",
    "subscribers": 16
@@ -255,7 +255,7 @@
    "duration": 461,
    "short": false,
    "views": 35,
-   "likes": null,
+   "likes": 0,
    "comments": 0,
    "thumbnail": "https://i.ytimg.com/vi/gBAKDFDjSG4/hqdefault.jpg",
    "subscribers": 16
@@ -279,7 +279,7 @@
    "duration": 481,
    "short": false,
    "views": 31,
-   "likes": null,
+   "likes": 0,
    "comments": 0,
    "thumbnail": "https://i.ytimg.com/vi/q7R6u2ZnwO8/hqdefault.jpg",
    "subscribers": 16
@@ -291,7 +291,7 @@
    "duration": 483,
    "short": false,
    "views": 150,
-   "likes": null,
+   "likes": 0,
    "comments": 0,
    "thumbnail": "https://i.ytimg.com/vi/1Njtti4IHT4/hqdefault.jpg",
    "subscribers": 16
@@ -327,7 +327,7 @@
    "duration": 538,
    "short": false,
    "views": 104,
-   "likes": null,
+   "likes": 0,
    "comments": 0,
    "thumbnail": "https://i.ytimg.com/vi/Lj0t-1ejYp0/hqdefault.jpg",
    "subscribers": 16
@@ -339,7 +339,7 @@
    "duration": 529,
    "short": false,
    "views": 47,
-   "likes": null,
+   "likes": 0,
    "comments": 0,
    "thumbnail": "https://i.ytimg.com/vi/A5z7XdG51gY/hqdefault.jpg",
    "subscribers": 16
@@ -351,7 +351,7 @@
    "duration": 577,
    "short": false,
    "views": 19,
-   "likes": null,
+   "likes": 0,
    "comments": 0,
    "thumbnail": "https://i.ytimg.com/vi/xMzB_2s-NdY/hqdefault.jpg",
    "subscribers": 16
@@ -363,7 +363,7 @@
    "duration": 481,
    "short": false,
    "views": 101,
-   "likes": null,
+   "likes": 0,
    "comments": 0,
    "thumbnail": "https://i.ytimg.com/vi/Ow1X1nqo-5c/hqdefault.jpg",
    "subscribers": 16
@@ -375,7 +375,7 @@
    "duration": 612,
    "short": false,
    "views": 20,
-   "likes": null,
+   "likes": 0,
    "comments": 0,
    "thumbnail": "https://i.ytimg.com/vi/gM6KRwKHu3o/hqdefault.jpg",
    "subscribers": 16
@@ -387,7 +387,7 @@
    "duration": 577,
    "short": false,
    "views": 193,
-   "likes": null,
+   "likes": 0,
    "comments": 0,
    "thumbnail": "https://i.ytimg.com/vi/Nw8k2FMAz84/hqdefault.jpg",
    "subscribers": 16
@@ -399,7 +399,7 @@
    "duration": 536,
    "short": false,
    "views": 82,
-   "likes": null,
+   "likes": 0,
    "comments": 0,
    "thumbnail": "https://i.ytimg.com/vi/xvqNYR60vJQ/hqdefault.jpg",
    "subscribers": 16
@@ -411,7 +411,7 @@
    "duration": 601,
    "short": false,
    "views": 106,
-   "likes": null,
+   "likes": 0,
    "comments": 0,
    "thumbnail": "https://i.ytimg.com/vi/-SNdfYxwQ30/hqdefault.jpg",
    "subscribers": 16
@@ -423,7 +423,7 @@
    "duration": 497,
    "short": false,
    "views": 51,
-   "likes": null,
+   "likes": 0,
    "comments": 0,
    "thumbnail": "https://i.ytimg.com/vi/4ipikOkw-R0/hqdefault.jpg",
    "subscribers": 16
@@ -435,7 +435,7 @@
    "duration": 600,
    "short": false,
    "views": 132,
-   "likes": null,
+   "likes": 0,
    "comments": 0,
    "thumbnail": "https://i.ytimg.com/vi/reW4d9VVIAM/hqdefault.jpg",
    "subscribers": 16
@@ -447,7 +447,7 @@
    "duration": 483,
    "short": false,
    "views": 42,
-   "likes": null,
+   "likes": 0,
    "comments": 0,
    "thumbnail": "https://i.ytimg.com/vi/Cff7tFi_ztY/hqdefault.jpg",
    "subscribers": 16
@@ -471,7 +471,7 @@
    "duration": 482,
    "short": false,
    "views": 143,
-   "likes": null,
+   "likes": 0,
    "comments": 0,
    "thumbnail": "https://i.ytimg.com/vi/0grQA7nWHBI/hqdefault.jpg",
    "subscribers": 16
@@ -531,7 +531,7 @@
    "duration": 542,
    "short": false,
    "views": 73,
-   "likes": null,
+   "likes": 0,
    "comments": 0,
    "thumbnail": "https://i.ytimg.com/vi/YgaCmA3HVqM/hqdefault.jpg",
    "subscribers": 16
@@ -555,7 +555,7 @@
    "duration": 586,
    "short": false,
    "views": 178,
-   "likes": null,
+   "likes": 0,
    "comments": 0,
    "thumbnail": "https://i.ytimg.com/vi/mUFGEbA2Ik0/hqdefault.jpg",
    "subscribers": 16

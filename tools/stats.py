@@ -49,7 +49,19 @@ def aggregate(week):
     }
 
 
-def channel_stats(new, old, start):
+def page_views(snapshot):
+    """The channel's total views shown on its page ("1,120 views"), or None when hidden."""
+    digits = str(snapshot.get("page_views") or "").split(" ")[0].replace(",", "")
+    return int(digits) if digits.isdigit() else None
+
+
+def channel_gain(new, old):
+    """Views the whole channel gained between two snapshots, old videos included."""
+    a, b = page_views(old) if old else None, page_views(new)
+    return None if a is None or b is None else b - a
+
+
+def channel_stats(new, old, start, older=None):
     this_week = in_week(new, start, start + dt.timedelta(days=7))
     last_week = in_week(old, start - dt.timedelta(days=7), start)
     old_ids = {v["id"] for v in old["videos"]}
@@ -59,6 +71,8 @@ def channel_stats(new, old, start):
         "subs_new": new["videos"][0].get("subscribers") if new["videos"] else None,
         "subs_old": old["videos"][0].get("subscribers") if old["videos"] else None,
         "total_views": new["page_views"],
+        "channel_gain": channel_gain(new, old),
+        "channel_gain_last": channel_gain(old, older),
         "videos": new["page_video_count"],
         "older_gain": sum(v["views"] for v in new["videos"] if v["id"] in old_ids) - sum(v["views"] for v in old["videos"]),
         "shorts": sum(1 for v in new["videos"] if v.get("short")),
@@ -88,6 +102,7 @@ def previous_folder(data, date):
 def main(date):
     data = ROOT / "data"
     new_dir, old_dir = data / date, previous_folder(data, date)
+    older_dir = next(iter(sorted((p for p in data.iterdir() if p.is_dir() and p.name < old_dir.name), reverse=True)), None)
     measured = dt.datetime.fromisoformat(date).replace(tzinfo=TZ)
     start = measured - dt.timedelta(days=7)
     channels, missing, titles = {}, [], []
@@ -97,7 +112,9 @@ def main(date):
             missing.append(handle)
             continue
         new, old = json.loads(new_file.read_text()), json.loads(old_file.read_text())
-        channels[handle] = channel_stats(new, old, start)
+        older_file = older_dir / f"{handle}.json" if older_dir else None
+        older = json.loads(older_file.read_text()) if older_file and older_file.exists() else None
+        channels[handle] = channel_stats(new, old, start, older)
         titles.append(f"## {NAMES[handle][0]} ({handle})")
         titles += [f"{v['views']} | {' '.join(v['title'].split())}" for v in sorted(new["videos"], key=lambda v: v["timestamp"])]
     meta = {

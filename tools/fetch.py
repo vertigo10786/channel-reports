@@ -46,6 +46,14 @@ def tab_ids(channel, tab):
     return [line for line in run.stdout.splitlines() if line.strip()]
 
 
+def page_likes(video_id):
+    """The like count the watch page shows. yt-dlp reports a video with 0 likes as unknown, the page says 0."""
+    req = urllib.request.Request(f"https://www.youtube.com/watch?v={video_id}",
+                                 headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "en-US"})
+    m = re.search(r'"likeCount":"(\d+)"', urllib.request.urlopen(req, timeout=30).read().decode("utf-8"))
+    return int(m.group(1)) if m else None
+
+
 def video(video_id, is_short):
     """The video's public numbers, or None (with the reason on stderr) when it cannot be reported."""
     run = yt_dlp("--skip-download", "--ignore-no-formats-error", "--write-comments",
@@ -66,7 +74,7 @@ def video(video_id, is_short):
         return None
     return {
         "id": v["id"], "title": v["title"], "timestamp": v["timestamp"], "duration": v.get("duration") or 0,
-        "short": is_short, "views": v.get("view_count") or 0, "likes": v.get("like_count"),
+        "short": is_short, "views": v.get("view_count") or 0, "likes": v["like_count"] if v.get("like_count") is not None else page_likes(v["id"]),
         "comments": v.get("comment_count"), "thumbnail": f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg",
         "subscribers": v.get("channel_follower_count"),
     }
